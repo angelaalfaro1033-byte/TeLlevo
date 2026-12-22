@@ -1,6 +1,7 @@
 import { Fragment, useRef } from 'react'
 import leaderPhoto from './assets/ledi-johana.jpg'
 import brandLogo from './assets/tellevo-logo.png'
+import drakionLogo from './assets/drakion-tech.png'
 import useMotion from './useMotion'
 
 const icons = {
@@ -392,6 +393,10 @@ export default function App() {
       <footer className={`mt-14 pb-9 text-center ${gutters}`}>
         <div data-footer-line aria-hidden="true" className="mx-auto mb-4 h-[3px] w-[90px] rounded-full bg-[image:var(--brand)]" />
         <p className="text-[11px] leading-relaxed font-bold tracking-[2.5px] text-muted uppercase"><span className="text-sun">TeLlevo</span> · Movilidad Inteligente</p>
+        <a href="https://drakiontech.com/es/inicio/" {...external} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2.5 px-3 text-[10px] font-medium tracking-[.06em] text-muted opacity-60 transition-opacity duration-300 hover:opacity-100">
+          Hecho por
+          <img src={drakionLogo} alt="Drakion Tech" width={392} height={94} className="h-[18px] w-auto" />
+        </a>
       </footer>
     </div>
   )
