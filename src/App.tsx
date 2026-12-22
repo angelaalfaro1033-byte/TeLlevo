@@ -2,7 +2,8 @@ import { Fragment, useRef } from 'react'
 import leaderPhoto from './assets/ledi-johana.jpg'
 import brandLogo from './assets/tellevo-logo.png'
 import drakionLogo from './assets/drakion-tech.png'
-import useMotion from './useMotion'
+import useLeader, { formatPhone } from './useLeader'
+import useMotion, { useQuoteMotion } from './useMotion'
 
 const icons = {
   shield: 'M12 22s7-3.5 7-10V6l-7-3-7 3v6c0 6.5 7 10 7 10Z M9 12l2 2 4-4',
@@ -91,11 +92,6 @@ const steps = [
   { title: 'Marca tu destino', text: 'Elige a dónde vas y confirma tu servicio.' },
   { title: '¡Te llevamos!', text: 'Relájate y disfruta un viaje seguro.' },
 ]
-
-const contacts = [
-  { icon: 'phone', label: '+57 320 884 8655', href: 'https://wa.me/573208848655' },
-  { icon: 'mail', label: 'tellevomovilidadinteligente@gmail.com', href: 'mailto:tellevomovilidadinteligente@gmail.com' },
-] as const
 
 const socials = [
   { icon: 'whatsapp', name: 'WhatsApp', href: 'https://wa.me/573142241002' },
@@ -238,9 +234,20 @@ function IconTile({ icon }: { icon: IconName }) {
   return <span className="grid size-[42px] shrink-0 place-items-center rounded-[13px] bg-[image:var(--brand)] text-white ring-1 ring-white/10 ring-inset"><Icon name={icon} /></span>
 }
 
+function Quote({ text }: { text: string }) {
+  const ref = useRef<HTMLQuoteElement>(null)
+  useQuoteMotion(ref, text)
+  return <blockquote key={text} ref={ref} className="mt-6 border-l-[3px] border-sun pl-4 font-display text-[22px] leading-snug font-bold tracking-[-.015em] italic"><Words mask={false} text={`“${text}”`} /></blockquote>
+}
+
 export default function App() {
   const root = useRef<HTMLDivElement>(null)
   useMotion(root)
+  const leader = useLeader()
+  const contacts = [
+    { icon: 'phone', label: formatPhone(leader.telefono), href: `https://wa.me/${leader.telefono}` },
+    { icon: 'mail', label: leader.correo, href: `mailto:${leader.correo}` },
+  ] as const
 
   return (
     <div ref={root} className="relative isolate mx-auto w-full max-w-[480px] overflow-clip bg-night">
@@ -353,20 +360,20 @@ export default function App() {
           <div className="flex items-center gap-3.5 min-[400px]:gap-5">
             <div data-photo-box className="shrink-0">
               <div data-photo className="h-[150px] w-[92px] overflow-hidden rounded-[24px] border-2 border-transparent bg-[image:var(--brand)] [background-origin:border-box] min-[400px]:w-[118px]">
-                <div className="size-full overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt="Ledi Johana Echeverry Prada, CEO y Gerente General de TeLlevo" width={500} height={640} loading="lazy" className="size-full object-cover object-[42%_50%]" /></div>
+                <div className="size-full overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt={`${leader.nombre}, ${leader.cargo} de TeLlevo`} width={500} height={640} loading="lazy" className="size-full object-cover object-[42%_50%]" /></div>
               </div>
             </div>
             <div data-reveal className="min-w-0">
               <p className={`${kicker} text-[10px]`}>Quién lidera</p>
-              <h2 id="leader-title" className="mt-2 font-display text-[clamp(21px,5.5vw,25px)] leading-tight font-extrabold tracking-[-.035em]">Ledi Johana<br />Echeverry Prada</h2>
-              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-sun uppercase">CEO · Gerente General / Representante Legal</p>
+              <h2 id="leader-title" className="mt-2 font-display text-[clamp(21px,5.5vw,25px)] leading-tight font-extrabold tracking-[-.035em] text-balance [overflow-wrap:anywhere]">{leader.nombre}</h2>
+              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-sun uppercase">{leader.cargo}</p>
             </div>
           </div>
-          <blockquote data-quote className="mt-6 border-l-[3px] border-sun pl-4 font-display text-[22px] leading-snug font-bold tracking-[-.015em] italic"><Words mask={false} text="“Liderazgo, visión financiera e innovación al servicio de la movilidad.”" /></blockquote>
+          <Quote text={leader.frase} />
           <p data-reveal className="mt-4 text-[12.5px] leading-[1.65] text-muted">Administradora Financiera, Magíster en Finanzas y Riesgos Bancarios, con cerca de 20 años de experiencia en el sector financiero. Líder estratégica, apasionada por la innovación y el emprendimiento, comprometida con transformar la movilidad urbana mediante soluciones inteligentes, seguras y eficientes.</p>
           <ul className="mt-5 space-y-2">
             {contacts.map(({ icon, label, href }) => (
-              <li key={href} data-reveal>
+              <li key={icon} data-reveal>
                 <a href={href} {...external} className={`flex min-h-[46px] items-center gap-2.5 rounded-[14px] border border-white/8 bg-white/4 px-3 py-2 text-sm font-semibold ${lift}`}>
                   <Icon name={icon} className="size-[18px] shrink-0 text-sun" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>

@@ -129,10 +129,9 @@ export default function useMotion(root: RefObject<HTMLElement | null>) {
         gsap.from(step.querySelector('[data-step-text]'), { opacity: 0, x: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: trigger })
       })
 
-      /* Líder: la foto se destapa y la frase se enciende al leerla */
+      /* Líder: la foto se destapa */
       gsap.from('[data-photo]', { clipPath: 'inset(100% 0 0 0 round 24px)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: '[data-photo-box]', start: 'top 85%', once: true } })
       gsap.fromTo('[data-photo] img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-photo-box]', start: 'top bottom', end: 'center 40%', scrub: true } })
-      gsap.fromTo('[data-quote] [data-word]', { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: '[data-quote]', start: 'top 85%', end: 'bottom 55%', scrub: 0.5 } })
 
       gsap.from('[data-footer-line]', { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: 'footer', start: 'top 98%', once: true } })
 
@@ -196,4 +195,17 @@ export default function useMotion(root: RefObject<HTMLElement | null>) {
 
     return () => mm.revert()
   }, [root])
+}
+
+/** La frase se enciende al leerla. Va aparte porque su texto cambia desde la hoja de datos. */
+export function useQuoteMotion(quote: RefObject<HTMLElement | null>, text: string) {
+  useLayoutEffect(() => {
+    const el = quote.current
+    if (!el) return
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(el.querySelectorAll('[data-word]'), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: 0.5 } })
+    })
+    return () => mm.revert()
+  }, [quote, text])
 }
