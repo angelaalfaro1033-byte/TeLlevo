@@ -357,16 +357,16 @@ export default function App() {
         </section>
 
         <section aria-labelledby="leader-title">
-          <div className="flex items-center gap-3.5 min-[400px]:gap-5">
-            <div data-photo-box className="shrink-0">
-              <div data-photo className="h-[150px] w-[92px] overflow-hidden rounded-[24px] border-2 border-transparent bg-[image:var(--brand)] [background-origin:border-box] min-[400px]:w-[118px]">
-                <div className="size-full overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt={`${leader.nombre}, ${leader.cargo} de TeLlevo`} width={500} height={640} loading="lazy" className="size-full object-cover object-[42%_50%]" /></div>
+          <div className="text-center">
+            <div data-photo-box>
+              <div data-photo className="overflow-hidden rounded-[24px] border-2 border-transparent bg-[image:var(--brand)] [background-origin:border-box]">
+                <div className="overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt={`${leader.nombre}, ${leader.cargo} de TeLlevo`} width={1402} height={1122} loading="lazy" className="h-auto w-full" /></div>
               </div>
             </div>
-            <div data-reveal className="min-w-0">
+            <div data-reveal className="mt-5">
               <p className={`${kicker} text-[10px]`}>Quién lidera</p>
-              <h2 id="leader-title" className="mt-2 font-display text-[clamp(21px,5.5vw,25px)] leading-tight font-extrabold tracking-[-.035em] text-balance [overflow-wrap:anywhere]">{leader.nombre}</h2>
-              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-sun uppercase">{leader.cargo}</p>
+              <h2 id="leader-title" className="mt-2 font-display text-[clamp(24px,6.5vw,28px)] leading-tight font-extrabold tracking-[-.035em] text-balance [overflow-wrap:anywhere]">{leader.nombre}</h2>
+              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-balance text-sun uppercase">{leader.cargo}</p>
             </div>
           </div>
           <Quote text={leader.frase} />

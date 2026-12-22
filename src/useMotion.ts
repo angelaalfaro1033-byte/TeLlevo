@@ -131,7 +131,7 @@ export default function useMotion(root: RefObject<HTMLElement | null>) {
 
       /* Líder: la foto se destapa */
       gsap.from('[data-photo]', { clipPath: 'inset(100% 0 0 0 round 24px)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: '[data-photo-box]', start: 'top 85%', once: true } })
-      gsap.fromTo('[data-photo] img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-photo-box]', start: 'top bottom', end: 'center 40%', scrub: true } })
+      gsap.fromTo('[data-photo] img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-photo-box]', start: 'top bottom', end: 'center 65%', scrub: true } })
 
       gsap.from('[data-footer-line]', { scaleX: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: 'footer', start: 'top 98%', once: true } })
 
