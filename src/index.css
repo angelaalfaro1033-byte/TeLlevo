@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Montserrat', sans-serif;
+  --font-display: 'Poppins', sans-serif;
+  --color-night: #030406;
+  --color-graphite: #0d1015;
+  --color-paper: #f5f6f7;
+  --color-muted: #9aa1ab;
+  --color-sun: #fde104;
+  --color-lime: #c0e229;
+  --color-emerald: #00b37b;
+}
+
+:root {
+  --brand: linear-gradient(115deg, #01479f 0%, #028ea5 38%, #00b37b 65%, #c0e229 100%);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-black font-sans text-paper;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid #c0e229;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Máscara de palabra: el margen negativo compensa el aire para tildes, colas y cursivas */
+  .word-mask {
+    display: inline-block;
+    overflow: clip;
+    margin: -0.15em -0.12em;
+    padding: 0.15em 0.12em;
+    vertical-align: top;
+  }
+
+  /* Luz que sigue al cursor dentro de las tarjetas */
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), #c0e22924, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+
+  /* Destello que cruza los botones de descarga */
+  .shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, #ffffff59 50%, transparent 60%);
+    translate: -100%;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .group:hover > .shine {
+      translate: 100%;
+      transition: translate 0.8s ease-out;
+    }
+  }
+}

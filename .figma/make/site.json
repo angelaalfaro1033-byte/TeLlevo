@@ -1,0 +1,10 @@
+{
+  "description": "Descubre TeLlevo, la app de movilidad en Ibagué para pedir viajes seguros, seguir conductores en tiempo real y descargarla para Android o iPhone.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
