@@ -102,7 +102,7 @@ const socials = [
 
 const lift = 'transition-[translate] duration-200 motion-safe:hover:-translate-y-0.5'
 const panel = `spotlight relative rounded-[22px] border border-white/8 bg-linear-to-br from-white/5 to-white/[.015] ${lift}`
-const gutters = 'px-6 min-[400px]:px-8'
+const gutters = 'px-6 min-[400px]:px-8 lg:mx-auto lg:max-w-[2200px] lg:px-[4vw]'
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 const kicker = 'text-[11px] leading-relaxed font-bold tracking-[.23em] text-lime uppercase'
 
@@ -117,7 +117,7 @@ function Words({ text, mask = true, className = '' }: { text: string; mask?: boo
 }
 
 function Brand() {
-  return <img data-hero-logo src={brandLogo} alt="TeLlevo · Movilidad Inteligente" width={1350} height={340} className="mx-auto h-auto w-full max-w-[380px]" />
+  return <img data-hero-logo src={brandLogo} alt="TeLlevo · Movilidad Inteligente" width={1350} height={340} className="mx-auto h-auto w-full max-w-[380px] lg:mx-0" />
 }
 
 function MapArtwork() {
@@ -176,7 +176,7 @@ function FloatingCard({ icon, title, text, className }: { icon: 'shield' | 'cloc
 
 function PhoneMockup() {
   return (
-    <div role="img" aria-label="Vista de la app: mapa con la ruta del viaje y el conductor en camino. Llega en 3 minutos. Viajes verificados y sin esperas." data-phone-depth className="relative mx-auto mt-10 flex h-[440px] w-full max-w-[416px] items-center justify-center">
+    <div role="img" aria-label="Vista de la app: mapa con la ruta del viaje y el conductor en camino. Llega en 3 minutos. Viajes verificados y sin esperas." data-phone-depth className="relative mx-auto mt-10 lg:mt-0 flex h-[440px] w-full max-w-[416px] items-center justify-center">
       <div data-ring aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-[440px] -translate-1/2 rounded-full border border-[#01479f]/25" />
       <div data-ring aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-[360px] -translate-1/2 rounded-full border border-lime/18" />
       <div data-phone aria-hidden="true" className="h-full w-[250px] shrink-0">
@@ -205,21 +205,21 @@ function PhoneMockup() {
 
 function SectionHeading({ id, label, children }: { id: string; label: string; children: string }) {
   return (
-    <div className="mb-6">
+    <div className="mb-6 lg:mb-10">
       <p data-reveal className={kicker}>{label}</p>
-      <h2 id={id} data-title className="mt-2 max-w-[360px] font-display text-[27px] leading-[1.17] font-bold tracking-[-.035em] text-balance"><Words text={children} /></h2>
+      <h2 id={id} data-title className="mt-2 max-w-[360px] font-display text-[27px] leading-[1.17] font-bold tracking-[-.035em] text-balance lg:max-w-[560px] lg:text-[42px] 2xl:max-w-[760px] 2xl:text-[56px]"><Words text={children} /></h2>
     </div>
   )
 }
 
 function Marquee() {
   return (
-    <div aria-hidden="true" className="-mx-6 overflow-hidden border-y border-white/8 py-4 min-[400px]:-mx-8">
+    <div aria-hidden="true" className="-mx-6 overflow-hidden border-y border-white/8 py-4 min-[400px]:-mx-8 lg:mx-[calc(50%-50vw)] lg:py-6">
       <div data-marquee className="flex w-max">
         {Array.from({ length: 4 }, (_, copy) => (
           <div key={copy} className="flex shrink-0">
             {benefits.map(({ title }, index) => (
-              <span key={title} className={`flex items-center font-display text-[22px] leading-none font-extrabold whitespace-nowrap italic ${index % 2 ? 'text-sun' : ''}`}>
+              <span key={title} className={`flex items-center font-display text-[22px] lg:text-[32px] 2xl:text-[44px] min-[2200px]:text-[60px] leading-none font-extrabold whitespace-nowrap italic ${index % 2 ? 'text-sun' : ''}`}>
                 {title}<span className="mx-5 size-1.5 rounded-full bg-emerald" />
               </span>
             ))}
@@ -237,7 +237,27 @@ function IconTile({ icon }: { icon: IconName }) {
 function Quote({ text }: { text: string }) {
   const ref = useRef<HTMLQuoteElement>(null)
   useQuoteMotion(ref, text)
-  return <blockquote key={text} ref={ref} className="mt-6 border-l-[3px] border-sun pl-4 font-display text-[22px] leading-snug font-bold tracking-[-.015em] italic"><Words mask={false} text={`“${text}”`} /></blockquote>
+  return <blockquote key={text} ref={ref} className="mt-6 border-l-[3px] border-sun pl-4 font-display text-[22px] 2xl:text-[28px] leading-snug font-bold tracking-[-.015em] italic"><Words mask={false} text={`“${text}”`} /></blockquote>
+}
+
+function StoreButtons({ reveal = false }: { reveal?: boolean }) {
+  return (
+    <>
+      {stores.map(({ icon, label, name, href, primary }) => (
+        <a key={name} data-reveal={reveal || undefined} data-magnetic href={href} {...external} className={`group relative overflow-hidden flex min-h-[72px] items-center rounded-[18px] border-[1.5px] px-5 py-3.5 ${lift} ${primary ? 'border-transparent bg-sun text-night shadow-[0_8px_25px_#fde10425]' : 'border-transparent bg-[linear-gradient(#0d1015,#0d1015),var(--brand)] [background-clip:padding-box,border-box] [background-origin:border-box] text-paper'}`}>
+          <span className="flex flex-1 items-center gap-3.5">
+            <Icon name={icon} className={`size-7 shrink-0 ${primary ? 'text-night' : 'text-sun'}`} />
+            <span className="flex-1">
+              <span className="block text-[10px] leading-tight font-bold tracking-[.16em] uppercase">{label}</span>
+              <span className="mt-0.5 block font-display text-lg leading-tight font-bold">{name}</span>
+            </span>
+            <Icon name="arrow" className="size-6 shrink-0 transition-[translate] duration-300 group-hover:translate-x-1" />
+          </span>
+          <span aria-hidden="true" className="shine" />
+        </a>
+      ))}
+    </>
+  )
 }
 
 export default function App() {
@@ -250,11 +270,11 @@ export default function App() {
   ] as const
 
   return (
-    <div ref={root} className="relative isolate mx-auto w-full max-w-[480px] overflow-clip bg-night">
+    <div ref={root} className="relative isolate mx-auto w-full max-w-[480px] overflow-clip bg-night lg:max-w-none">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(115deg,transparent_0px,transparent_46px,#ffffff05_46px,#ffffff05_47px)]">
-        <div data-glow className="absolute -top-[120px] -left-[140px] size-[340px] rounded-full bg-[#01479f]/45 blur-[90px]" />
-        <div data-glow className="absolute top-[47%] -right-[155px] size-[300px] rounded-full bg-emerald/28 blur-[90px]" />
-        <div data-glow className="absolute bottom-[-35px] left-[-135px] size-[280px] rounded-full bg-sun/12 blur-[90px]" />
+        <div data-glow className="absolute -top-[120px] -left-[140px] size-[340px] rounded-full bg-[#01479f]/45 blur-[90px] lg:size-[620px] lg:blur-[140px]" />
+        <div data-glow className="absolute top-[47%] -right-[155px] size-[300px] rounded-full bg-emerald/28 blur-[90px] lg:size-[520px] lg:blur-[140px]" />
+        <div data-glow className="absolute bottom-[-35px] left-[-135px] size-[280px] rounded-full bg-sun/12 blur-[90px] lg:size-[480px] lg:blur-[140px]" />
       </div>
 
       <div data-curtain aria-hidden="true" className="fixed inset-0 z-50 hidden place-content-center justify-items-center gap-7 bg-night px-10">
@@ -264,75 +284,69 @@ export default function App() {
       <div data-progress aria-hidden="true" className="fixed inset-x-0 top-0 z-40 h-[3px] origin-left scale-x-0 bg-[image:var(--brand)]" />
       <div data-cursor aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-50 size-9 rounded-full border border-sun/70 opacity-0" />
 
-      <main className={`space-y-14 ${gutters}`}>
-        <section aria-labelledby="hero-title" className="pt-[46px] text-center">
-          <Brand />
-          <div data-hero-ui className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-sun/35 bg-sun/6 px-4 py-2 text-[11px] font-bold tracking-[.225em] text-sun uppercase">
-            <span className="size-1.5 shrink-0 rounded-full bg-sun shadow-[0_0_12px_#fde104]" /> Ya disponible en Ibagué
+      <main className={`space-y-14 lg:space-y-28 ${gutters}`}>
+        <section aria-labelledby="hero-title" className="pt-[46px] text-center lg:grid lg:min-h-[680px] 2xl:min-h-[820px] lg:grid-cols-2 lg:items-center lg:gap-12 lg:pt-10 lg:text-left">
+          <div>
+            <Brand />
+            <div data-hero-ui className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-sun/35 bg-sun/6 px-4 py-2 text-[11px] font-bold tracking-[.225em] text-sun uppercase">
+              <span className="size-1.5 shrink-0 rounded-full bg-sun shadow-[0_0_12px_#fde104]" /> Ya disponible en Ibagué
+            </div>
+            <h1 id="hero-title" data-hero-title className="mt-5 font-display text-[clamp(35px,9vw,40px)] leading-[1.08] font-extrabold tracking-[-1px] lg:text-[54px] xl:text-[72px] 2xl:text-[96px]">
+              <Words text="Tu ciudad," /><br />
+              <em className="text-sun"><Words text="a un toque" /></em> <Words text="de" /><br />
+              <Words text="distancia." className="bg-[image:var(--brand)] bg-clip-text text-transparent" />
+            </h1>
+            <p data-hero-ui className="mx-auto mt-4 max-w-[380px] text-[15px] leading-[1.7] text-muted lg:mx-0 lg:mt-6 lg:max-w-[480px] lg:text-lg 2xl:max-w-[620px] 2xl:text-[22px]">Pide tu viaje en segundos, sigue a tu conductor en tiempo real y llega a donde quieras con seguridad y comodidad.</p>
+            {/* En PC las descargas van en el inicio; en móvil tienen su propia sección */}
+            <div data-hero-ui className="mt-8 hidden max-w-[300px] gap-3 lg:grid xl:max-w-[520px] xl:grid-cols-2 2xl:max-w-[640px]"><StoreButtons /></div>
           </div>
-          <h1 id="hero-title" data-hero-title className="mt-5 font-display text-[clamp(35px,9vw,40px)] leading-[1.08] font-extrabold tracking-[-1px]">
-            <Words text="Tu ciudad," /><br />
-            <em className="text-sun"><Words text="a un toque" /></em> <Words text="de" /><br />
-            <Words text="distancia." className="bg-[image:var(--brand)] bg-clip-text text-transparent" />
-          </h1>
-          <p data-hero-ui className="mx-auto mt-4 max-w-[380px] text-[15px] leading-[1.7] text-muted">Pide tu viaje en segundos, sigue a tu conductor en tiempo real y llega a donde quieras con seguridad y comodidad.</p>
-          <PhoneMockup />
+          <div className="lg:scale-105 xl:scale-125 2xl:scale-150"><PhoneMockup /></div>
         </section>
 
         <Marquee />
 
-        <section aria-labelledby="download-title">
+        <section aria-labelledby="download-title" className="lg:hidden">
           <div className="mb-5 text-center">
             <h2 id="download-title" data-title className="font-display text-2xl leading-tight font-bold tracking-[-.03em]"><Words text="Descarga TeLlevo gratis" /></h2>
             <p data-reveal className="mt-2 text-[13px] font-medium text-muted">Disponible para Android y iPhone</p>
           </div>
           <div className="grid gap-3">
-            {stores.map(({ icon, label, name, href, primary }) => (
-              <a key={name} data-reveal data-magnetic href={href} {...external} className={`group relative overflow-hidden flex min-h-[72px] items-center rounded-[18px] border-[1.5px] px-5 py-3.5 ${lift} ${primary ? 'border-transparent bg-sun text-night shadow-[0_8px_25px_#fde10425]' : 'border-transparent bg-[linear-gradient(#0d1015,#0d1015),var(--brand)] [background-clip:padding-box,border-box] [background-origin:border-box] text-paper'}`}>
-                <span className="flex flex-1 items-center gap-3.5">
-                  <Icon name={icon} className={`size-7 shrink-0 ${primary ? 'text-night' : 'text-sun'}`} />
-                  <span className="flex-1">
-                    <span className="block text-[10px] leading-tight font-bold tracking-[.16em] uppercase">{label}</span>
-                    <span className="mt-0.5 block font-display text-lg leading-tight font-bold">{name}</span>
-                  </span>
-                  <Icon name="arrow" className="size-6 shrink-0 transition-[translate] duration-300 group-hover:translate-x-1" />
-                </span>
-                <span aria-hidden="true" className="shine" />
-              </a>
-            ))}
+            <StoreButtons reveal />
           </div>
         </section>
 
         <section aria-labelledby="benefits-title">
           <SectionHeading id="benefits-title" label="¿Por qué TeLlevo?">Movilidad pensada para ti</SectionHeading>
-          <ul className="grid grid-cols-2 gap-3">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
             {benefits.map(({ icon, title, text }) => (
-              <li key={title} data-reveal data-tilt className={`${panel} p-3.5 min-[400px]:p-4`}>
+              <li key={title} data-reveal data-tilt className={`${panel} p-3.5 min-[400px]:p-4 lg:p-6`}>
                 <IconTile icon={icon} />
-                <h3 className="mt-3 font-display text-[15px] leading-tight font-bold">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+                <h3 className="mt-3 font-display text-[15px] leading-tight font-bold lg:mt-5 lg:text-lg 2xl:text-[22px]">{title}</h3>
+                <p className="mt-1.5 text-sm 2xl:text-base leading-relaxed text-muted">{text}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section aria-labelledby="platform-title">
-          <SectionHeading id="platform-title" label="Tecnología TeLlevo">Todo lo que hace nuestra plataforma</SectionHeading>
-          <div data-reveal className={`relative overflow-hidden flex items-center gap-3.5 rounded-[22px] bg-sun p-4 text-night shadow-[0_8px_28px_#fde10418] min-[400px]:p-5 ${lift}`}>
-            <span className="grid size-11 shrink-0 place-items-center rounded-[13px] border border-night/15 bg-night/5"><Icon name="shield" className="size-6" /></span>
-            <p className="font-display text-[15px] leading-snug font-bold">Plataforma habilitada con Resolución del Ministerio de Transporte</p>
+          <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
+            <SectionHeading id="platform-title" label="Tecnología TeLlevo">Todo lo que hace nuestra plataforma</SectionHeading>
+            <div data-reveal className={`relative overflow-hidden flex items-center gap-3.5 rounded-[22px] bg-sun p-4 text-night shadow-[0_8px_28px_#fde10418] min-[400px]:p-5 lg:mb-10 lg:max-w-[440px] 2xl:max-w-[560px] ${lift}`}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-[13px] border border-night/15 bg-night/5"><Icon name="shield" className="size-6" /></span>
+              <p className="font-display text-[15px] leading-snug font-bold">Plataforma habilitada con Resolución del Ministerio de Transporte</p>
+            </div>
           </div>
           {platform.map(({ name, items }) => (
-            <div key={name} className="mt-7">
+            <div key={name} className="mt-7 lg:mt-10">
               <h3 data-reveal className={`${kicker} mb-3 flex items-center gap-3 after:h-px after:flex-1 after:bg-lime/20`}>{name}</h3>
-              <ul className="grid grid-cols-2 gap-3">
+              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
                 {items.map((item) => (
-                  <li key={item.title} data-reveal data-tilt className={`${panel} p-3.5 min-[400px]:p-4 ${'extra' in item ? 'col-span-2' : ''}`}>
+                  <li key={item.title} data-reveal data-tilt className={`${panel} p-3.5 min-[400px]:p-4 lg:p-5 ${'extra' in item ? 'col-span-2 lg:col-span-1' : ''}`}>
                     <div className="flex gap-2">
                       <IconTile icon={item.icon} />
                       {'extra' in item && item.extra.map((icon) => <IconTile key={icon} icon={icon} />)}
                     </div>
-                    <h4 className="mt-2.5 font-display text-sm leading-snug font-bold [overflow-wrap:anywhere]">{item.title}</h4>
+                    <h4 className="mt-2.5 font-display text-sm lg:mt-4 lg:text-base 2xl:text-lg leading-snug font-bold [overflow-wrap:anywhere]">{item.title}</h4>
                   </li>
                 ))}
               </ul>
@@ -342,50 +356,51 @@ export default function App() {
 
         <section aria-labelledby="steps-title">
           <SectionHeading id="steps-title" label="Así de fácil">Pide tu viaje en 3 pasos</SectionHeading>
-          <ol data-steps className="relative space-y-5">
-            <li data-steps-line aria-hidden="true" role="presentation" className="absolute top-5 bottom-8 left-[21px] w-[2px] origin-top bg-linear-to-b from-sun/75 to-sun/5" />
+          <ol data-steps className="relative space-y-5 lg:grid lg:grid-cols-3 lg:gap-10 lg:space-y-0">
+            <li data-steps-line aria-hidden="true" role="presentation" className="absolute top-5 bottom-8 left-[21px] w-[2px] origin-top bg-linear-to-b from-sun/75 to-sun/5 lg:hidden" />
+            <li aria-hidden="true" role="presentation" className="absolute inset-x-0 top-[21px] hidden h-[2px] bg-linear-to-r from-sun/75 to-sun/5 lg:block" />
             {steps.map(({ title, text }, index) => (
-              <li key={title} data-step className="relative flex items-start gap-4">
+              <li key={title} data-step className="relative flex items-start gap-4 lg:flex-col">
                 <span data-step-number className="grid size-11 shrink-0 place-items-center rounded-full bg-sun font-display text-lg font-extrabold text-night">{index + 1}</span>
                 <div data-step-text className="pt-0.5">
-                  <h3 className="font-display text-base font-bold">{title}</h3>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{text}</p>
+                  <h3 className="font-display text-base font-bold lg:text-xl">{title}</h3>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted lg:mt-1.5 lg:text-base">{text}</p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
 
-        <section aria-labelledby="leader-title">
-          <div className="text-center">
-            <div data-photo-box>
-              <div data-photo className="overflow-hidden rounded-[24px] border-2 border-transparent bg-[image:var(--brand)] [background-origin:border-box]">
-                <div className="overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt={`${leader.nombre}, ${leader.cargo} de TeLlevo`} width={1402} height={1122} loading="lazy" className="h-auto w-full" /></div>
-              </div>
-            </div>
-            <div data-reveal className="mt-5">
-              <p className={`${kicker} text-[10px]`}>Quién lidera</p>
-              <h2 id="leader-title" className="mt-2 font-display text-[clamp(24px,6.5vw,28px)] leading-tight font-extrabold tracking-[-.035em] text-balance [overflow-wrap:anywhere]">{leader.nombre}</h2>
-              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-balance text-sun uppercase">{leader.cargo}</p>
+        <section aria-labelledby="leader-title" className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div data-photo-box>
+            <div data-photo className="overflow-hidden rounded-[24px] border-2 border-transparent bg-[image:var(--brand)] [background-origin:border-box]">
+              <div className="overflow-hidden rounded-[22px]"><img src={leaderPhoto} alt={`${leader.nombre}, ${leader.cargo} de TeLlevo`} width={1402} height={1122} loading="lazy" className="h-auto w-full" /></div>
             </div>
           </div>
-          <Quote text={leader.frase} />
-          <p data-reveal className="mt-4 text-[12.5px] leading-[1.65] text-muted">Administradora Financiera, Magíster en Finanzas y Riesgos Bancarios, con cerca de 20 años de experiencia en el sector financiero. Líder estratégica, apasionada por la innovación y el emprendimiento, comprometida con transformar la movilidad urbana mediante soluciones inteligentes, seguras y eficientes.</p>
-          <ul className="mt-5 space-y-2">
-            {contacts.map(({ icon, label, href }) => (
-              <li key={icon} data-reveal>
-                <a href={href} {...external} className={`flex min-h-[46px] items-center gap-2.5 rounded-[14px] border border-white/8 bg-white/4 px-3 py-2 text-sm font-semibold ${lift}`}>
-                  <Icon name={icon} className="size-[18px] shrink-0 text-sun" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <div data-reveal className="mt-5 text-center lg:mt-0 lg:text-left">
+              <p className={`${kicker} text-[10px]`}>Quién lidera</p>
+              <h2 id="leader-title" className="mt-2 font-display text-[clamp(24px,6.5vw,28px)] lg:text-[40px] 2xl:text-[54px] leading-tight font-extrabold tracking-[-.035em] text-balance [overflow-wrap:anywhere]">{leader.nombre}</h2>
+              <p className="mt-2 text-[11px] leading-relaxed font-bold tracking-[.10em] text-balance text-sun uppercase">{leader.cargo}</p>
+            </div>
+            <Quote text={leader.frase} />
+            <p data-reveal className="mt-4 text-[12.5px] leading-[1.65] text-muted lg:text-[15px] 2xl:text-lg">Administradora Financiera, Magíster en Finanzas y Riesgos Bancarios, con cerca de 20 años de experiencia en el sector financiero. Líder estratégica, apasionada por la innovación y el emprendimiento, comprometida con transformar la movilidad urbana mediante soluciones inteligentes, seguras y eficientes.</p>
+            <ul className="mt-5 space-y-2">
+              {contacts.map(({ icon, label, href }) => (
+                <li key={icon} data-reveal>
+                  <a href={href} {...external} className={`flex min-h-[46px] items-center gap-2.5 rounded-[14px] border border-white/8 bg-white/4 px-3 py-2 text-sm font-semibold ${lift}`}>
+                    <Icon name={icon} className="size-[18px] shrink-0 text-sun" />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section aria-labelledby="social-title">
           <h2 id="social-title" data-reveal className="mb-4 text-center text-[11px] leading-relaxed font-bold tracking-[.13em] text-muted uppercase">Síguenos · WhatsApp 314 224 1002</h2>
-          <ul className="grid grid-cols-4 gap-2.5">
+          <ul className="grid grid-cols-4 gap-2.5 lg:mx-auto lg:max-w-[560px] lg:gap-4">
             {socials.map(({ icon, name, href }) => (
               <li key={name} data-reveal>
                 <a href={href} {...external} aria-label={name} className={`grid h-14 place-items-center rounded-2xl border ${lift} ${icon === 'whatsapp' ? 'border-transparent bg-sun text-night' : 'border-white/10 bg-[#10141b] text-sun'}`}>
@@ -397,7 +412,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className={`mt-14 pb-9 text-center ${gutters}`}>
+      <footer className={`mt-14 pb-9 text-center lg:mt-24 ${gutters}`}>
         <div data-footer-line aria-hidden="true" className="mx-auto mb-4 h-[3px] w-[90px] rounded-full bg-[image:var(--brand)]" />
         <p className="text-[11px] leading-relaxed font-bold tracking-[2.5px] text-muted uppercase"><span className="text-sun">TeLlevo</span> · Movilidad Inteligente</p>
         <a href="https://drakiontech.com/es/inicio/" {...external} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2.5 px-3 text-[10px] font-medium tracking-[.06em] text-muted opacity-60 transition-opacity duration-300 hover:opacity-100">
